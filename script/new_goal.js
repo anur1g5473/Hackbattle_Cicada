@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const loadingScreen = document.getElementById('loading-screen');
 
     // Play button sound
-    const buttonClickSound = new Audio('assets/button-click.mp3');
+    const buttonClickSound = new Audio('../assets/button-click.mp3');
     allButtons.forEach(button => {
         button.addEventListener('click', () => {
             buttonClickSound.play();

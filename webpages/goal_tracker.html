@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goal Tracker - Finance Advisor</title>
+    <link rel="stylesheet" href="../styles/goal_tracker.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="main-container">
+        <header class="header">
+            <div class="menu-icon">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+            <h1>Finance Advisor</h1>
+            <div class="profile-icon">
+                </div>
+        </header>
+
+        <div class="dashboard">
+            <h2 id="welcome-message">HELLO ATHARVA</h2>
+            
+            <div class="content-row">
+                <div class="goal-container">
+                    <div class="goal-visual">
+                        <img src="../assets/coin_chest.png" alt="Your Goal" class="goal-image">
+                        <div class="goal-fill"></div>
+                        <span class="goal-percent">60%</span>
+                    </div>
+                    <div class="goal-text">
+                        <p>your goal</p>
+                        <p>Excellent, keep saving!</p>
+                    </div>
+                </div>
+
+                <div class="total-savings-container">
+                    <h3>Total Savings</h3>
+                    <p class="total-amount">₹ 1,234</p>
+                </div>
+            </div>
+
+            <div class="content-row">
+                <div class="daily-goals-container">
+                    <h3>Daily Goals :-</h3>
+                    <ul id="daily-goals-list">
+                        <li>1) ------------------</li>
+                        <li>2) ------------------</li>
+                        <li>3) ------------------</li>
+                    </ul>
+                    <a href="#" id="add-goal">+ Add more goals</a>
+                </div>
+
+                <div class="graph-container">
+                    <canvas id="savings-chart"></canvas>
+                </div>
+            </div>
+
+            <button id="start-saving-btn" class="start-saving-btn">Start Saving</button>
+        </div>
+    </div>
+
+    <div id="side-menu" class="side-menu">
+        <div class="profile-card">
+            <div class="profile-photo">
+                <img id="menu-profile-photo" src="../assets/default-profile.png" alt="Profile Photo">
+            </div>
+            <div class="profile-info">
+                <p class="profile-name">Atharva Gupta</p>
+                <p class="profile-email">abcd@gmail.com</p>
+            </div>
+        </div>
+        <ul class="menu-items">
+            <li><a href="#">Reward</a></li>
+            <li><a href="#">Account Settings</a></li>
+            </ul>
+    </div>
+    <div class="menu-overlay"></div>
+
+    <script src="../script/goal_tracker.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>

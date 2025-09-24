@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Mine, Save, Build — Your Financial Adventure Awaits!</title>
-  <link rel="stylesheet" href="styles/index_style.css">
+  <link rel="stylesheet" href="styles/index_styles.css">
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -15,8 +15,16 @@
   </video>
   <img src="assets/sword_cursor.png" class="custom-cursor" alt="Emerald Cursor">
   <div class="cursor-glow"></div>
+  <audio id="button-click-sound">
+    <source src="assets/button-click.mp3" type="audio/mpeg">
+  </audio>
 
-  <div id="home-page" class="page-section">
+  <div id="loading-screen" class="hidden">
+    <div class="loader"></div>
+    <p>Generating world...</p>
+  </div>
+  
+  <div class="page-section" id="intro-page">
     <img src="assets/emerald.jpg" class="emerald emerald-left" alt="Emerald">
     <img src="assets/emerald.jpg" class="emerald emerald-right" alt="Emerald">
     <img src="assets/minecoin.png" class="emerald emerald-left lower" alt="Emerald">
@@ -28,15 +36,12 @@
       <button id="enter-button">Enter the World</button>
     </div>
     
-    <div id="loading-screen" class="hidden">
-      <div class="loader"></div>
-      <p>Generating world...</p>
-    </div>
-    
     <footer class="site-footer">
       <p>&copy; 2025 Mine, Save, Build. All Rights Reserved.</p>
     </footer>
   </div>
+
+  <a href="webpages/about.html" class="about-button-corner">About Us</a>
 
   <script src="script/index_script.js"></script>
 </body>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Mine, Save, Build</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        /* === GLOBAL STYLES === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Press Start 2P', cursive;
+            background-color: #A7D7F9;
+            color: white;
+            cursor: none;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+            overflow-y: auto;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .page-section {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 20px;
+        }
+
+        #bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 32px;
+            height: 32px;
+            z-index: 9999;
+            transform: translate(-50%, -50%) scaleX(-1);
+            image-rendering: pixelated;
+            pointer-events: none;
+            transition: transform 0.1s;
+        }
+
+        .cursor-glow {
+            position: fixed;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0,255,128,0.4), transparent 70%);
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            animation: glowPulse 2s infinite linear;
+        }
+        @keyframes glowPulse {
+            0%   { transform: translate(-50%, -50%) scale(0.8); opacity: 0.6; }
+            50%  { transform: translate(-50%, -50%) scale(1.2); opacity: 0.9; }
+            100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.6; }
+        }
+
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            font-size: 0.8rem;
+            padding: 8px 12px;
+            border: 3px solid #202020;
+            background: #8C8C8C;
+            color: white;
+            cursor: none;
+            box-shadow: 0 4px 0 #4B4B4B;
+            transition: transform 0.1s, box-shadow 0.1s;
+            text-decoration: none;
+            image-rendering: pixelated;
+            z-index: 100;
+        }
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 0 #4B4B4B;
+        }
+        .back-button:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #4B4B4B;
+        }
+
+        /* === About Page Specific Styles === */
+        .about-container {
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 40px;
+            border: 4px solid #202020;
+            box-shadow: 0 8px 0 0 #4B4B4B;
+            max-width: 700px;
+            text-align: center;
+            margin-top: 80px; /* Added to push content below the back button */
+        }
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+        .content-box {
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+        .content-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #00ff88;
+        }
+        .content-box p, .content-box li {
+            font-size: 0.8rem;
+            line-height: 1.5;
+            margin-bottom: 0.5rem;
+        }
+        .content-box ul {
+            list-style-type: none;
+            padding-left: 20px;
+        }
+        .content-box li::before {
+            content: "⛏️";
+            margin-right: 10px;
+        }
+        .option-button {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1rem;
+            padding: 12px 24px;
+            color: white;
+            text-shadow: 1px 1px 0 #000;
+            background-color: #8C8C8C;
+            border: 3px solid #202020;
+            box-shadow: 0 5px 0 0 #4B4B4B;
+            cursor: pointer;
+            transition: transform 0.1s, box-shadow 0.1s;
+            image-rendering: pixelated;
+        }
+        .option-button:hover {
+            background-color: #A9A9A9;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 0 #4B4B4B;
+        }
+        .option-button:active {
+            background-color: #6A6A6A;
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 0 #4B4B4B;
+        }
+    </style>
+</head>
+<body>
+
+    <video autoplay loop muted playsinline id="bg-video">
+        <source src="../assets/indexbg.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <img src="../assets/sword_cursor.png" class="custom-cursor" alt="Emerald Cursor">
+    <div class="cursor-glow"></div>
+    <audio id="button-click-sound">
+        <source src="../assets/button-click.mp3" type="audio/mpeg">
+    </audio>
+
+    <a href="javascript:history.back()" class="back-button">← Back</a>
+
+    <div class="page-section">
+        <div class="about-container">
+            <h2>About Our Financial Adventure</h2>
+            
+            <div class="content-box">
+                <h3>The Problem</h3>
+                <p>
+                    For college students and young adults, managing money can be a challenge. It's tough to keep track of expenses and save for goals without a clear system. This often leads to money being spent without a plan, making it difficult to buy that new gadget or go on a trip.
+                </p>
+                <br>
+                <p>
+                    Without a simple way to see where money is going and how savings are progressing, financial goals can feel overwhelming and out of reach.
+                </p>
+            </div>
+
+            <div class="content-box">
+                <h3>The Solution</h3>
+                <p>
+                    Your platform transforms this challenge into a personal and engaging adventure. We solve the problem by providing a visual, game-like experience for financial management.
+                </p>
+                <ul>
+                    <li>
+                        We give you a clear target by letting you create specific savings goals for things you want to buy.
+                    </li>
+                    <li>
+                        We provide visual trackers like **progress bars**, **pie charts**, and **line graphs** that make it easy to see your money grow.
+                    </li>
+                    <li>
+                        We offer actionable insights like **savings velocity** and **projected completion dates** based on your daily spending, which motivates you by showing the direct impact of your decisions.
+                    </li>
+                    <li>
+                        The Minecraft theme makes the process of saving fun, turning what can be a stressful task into a rewarding quest.
+                    </li>
+                </ul>
+            </div>
+            
+            <button id="start-adventure-btn" class="option-button">
+                Start Your Adventure!
+            </button>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cursor = document.querySelector('.custom-cursor');
+            const glow = document.querySelector('.cursor-glow');
+            const startButton = document.getElementById('start-adventure-btn');
+            const buttonClickSound = new Audio('../assets/button-click.mp3');
+
+            // Cursor Logic
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+                glow.style.left = e.clientX + 'px';
+                glow.style.top = e.clientY + 'px';
+            });
+
+            // Play button sound and redirect
+            startButton.addEventListener('click', () => {
+                buttonClickSound.play();
+                window.location.href = 'world.html';
+            });
+        });
+    </script>
+</body>
+</html>
