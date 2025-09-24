@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Savings World - Choose Your Path</title>
+  <link rel="stylesheet" href="../styles/world_styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+  
+  <video autoplay loop muted playsinline id="bg-video">
+    <source src="../assets/indexbg.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <img src="../assets/sword_cursor.png" class="custom-cursor" alt="Emerald Cursor">
+  <div class="cursor-glow"></div>
+
+  <div class="page-section">
+    <a href="../index.html" class="back-button">← Back to Title</a>
+    <div class="savings-container">
+      <h1>Welcome to the Savings World!</h1>
+      <p class="tagline">Choose your adventure, adventurer.</p>
+      <div id="options-grid" class="options-grid">
+        <button id="new-goal-btn" class="option-button">
+          <img src="../assets/pickaxe.png" alt="Pickaxe" class="button-icon">
+          New Goals
+        </button>
+        <button id="old-goals-btn" class="option-button">
+          <img src="../assets/diamond-chest.png" alt="Chest" class="button-icon">
+          Old Goals
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../script/world_script.js"></script>
+</body>
+</html>

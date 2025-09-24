@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mine, Save, Build — Your Financial Adventure Awaits!</title>
+  <link rel="stylesheet" href="styles/index_style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <video autoplay loop muted playsinline id="bg-video">
+    <source src="assets/indexbg.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <img src="assets/sword_cursor.png" class="custom-cursor" alt="Emerald Cursor">
+  <div class="cursor-glow"></div>
+
+  <div id="home-page" class="page-section">
+    <img src="assets/emerald.jpg" class="emerald emerald-left" alt="Emerald">
+    <img src="assets/emerald.jpg" class="emerald emerald-right" alt="Emerald">
+    <img src="assets/minecoin.png" class="emerald emerald-left lower" alt="Emerald">
+    <img src="assets/minecoin.png" class="emerald emerald-right lower" alt="Emerald">
+
+    <div class="content-overlay">
+      <h1>Mine, Save, Build <br> — Your Financial Adventure Awaits!😁</h1>
+      <p class="tagline">Just bring your dreams (and maybe a diamond pickaxe)😂.</p>
+      <button id="enter-button">Enter the World</button>
+    </div>
+    
+    <div id="loading-screen" class="hidden">
+      <div class="loader"></div>
+      <p>Generating world...</p>
+    </div>
+    
+    <footer class="site-footer">
+      <p>&copy; 2025 Mine, Save, Build. All Rights Reserved.</p>
+    </footer>
+  </div>
+
+  <script src="script/index_script.js"></script>
+</body>
+</html>

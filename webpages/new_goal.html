@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Goal - The Savings Mine</title>
+    <link rel="stylesheet" href="../styles/new_goal.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <video autoplay loop muted playsinline id="bg-video">
+      <source src="../assets/indexbg.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <img src="../assets/sword_cursor.png" class="custom-cursor" alt="Emerald Cursor">
+    <div class="cursor-glow"></div>
+
+    <div class="page-section">
+        <a href="world.html" class="back-button">← Back</a>
+        <div class="savings-container">
+            <h2>Set Your New Goal!</h2>
+            <p class="tagline">What are you mining for?</p>
+            <form id="goal-form-content" class="goal-form">
+                <div class="form-group">
+                    <label for="profile-name">Your Adventurer Name:</label>
+                    <input type="text" id="profile-name" placeholder="e.g., Steve" required>
+                </div>
+                <div class="form-group profile-group">
+                    <label for="profile-image">Profile Photo (Optional):</label>
+                    <div class="profile-preview-container">
+                        <img id="profile-preview" src="../assets/default-profile.png" alt="Profile Preview" class="profile-preview">
+                        <input type="file" id="profile-image" accept="image/*">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="goal-name">Goal Name:</label>
+                    <input type="text" id="goal-name" placeholder="e.g., Diamond Pickaxe" required>
+                </div>
+                <div class="form-group">
+                    <label for="goal-amount">Goal Amount ($):</label>
+                    <input type="number" id="goal-amount" placeholder="e.g., 500" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="goal-time">Time Frame (months):</label>
+                    <input type="number" id="goal-time" placeholder="e.g., 3" min="1" required>
+                </div>
+                <button type="submit" id="start-mining-btn" class="option-button">
+                    <img src="../assets/shovel.png" alt="Shovel" class="button-icon">
+                    Start Mining!
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <div id="loading-screen" class="hidden">
+      <div class="loader"></div>
+      <p>Generating world...</p>
+    </div>
+
+    <script src="../script/new_goal.js"></script>
+</body>
+</html>
